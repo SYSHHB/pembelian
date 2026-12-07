@@ -2,7 +2,7 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lSdpPY5/wfOYRrIgedYUuEO70MOChq68rWeVWOVqA6I=' 'sha256-o8u3Py6kGQu2xLNwP8BfrHqKaR4unaeHnZ1F2z7ZxHA=' 'sha256-D1ZLxfbzW100pLAykI7JPsJvbZyjbrdsYayxIcefUO4=' 'sha256-MoEJ36AsWfLXYgotAh+ozIten/17Lbv8hlsl2ABL5PM=' 'sha256-MTDRqdAd65iTQ2SMxpidUm7wh2flwBcFliYTToIFvyg=' 'sha256-uDjzm3Dp/XY8DYAnWQUK1dtJtbjgumd0mlx2JudaVTk=' 'sha256-uYlqqULBDfa53iHO3uV1RHWwmZ78MXInmg2UrqmoVyo=' 'sha256-jt87/HDnrpJ8sp8LO/22cbaBi+ark6IqukFYAmjs4Pk=' 'sha256-3aRNijr/QULvNVVM4qJYqmsr7fKTGsAtEzKOnaIuYmo=' 'sha256-ocQXzMIEWKVa2JqJGpTVUiN4fq3nHOuccpsUM08swdw=' 'sha256-jZG2B2yw2jWlFcMIJ9/3Rm8iqvNFJiPNLOR83uiOxYk=' 'sha256-slGfLGJCbXw7WvnZRDVWMcvVxYzTWeeGj3ArmBRmRf8=' 'sha256-rOn/UAlsctcEDNouFNSnr9LXGJ5q9RxbIUiRbr2Q5Oc=' 'sha256-snLVi5yRNKmIS2CKKK2VpRYP+sJuiZvoRRS9QX8yquY=' 'sha256-QsGv9+kx4R+GBRC/6Na4GqYYglXs9y5ekrNiS2EfoJo=' 'sha256-zjzy7oqyUnh5DByTmYFxv5/i96teIZ1AvqldlJDiets=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://*.sharepoint.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://tessdata.projectnaptha.com; worker-src 'self' blob: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; frame-src blob: https://login.microsoftonline.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lSdpPY5/wfOYRrIgedYUuEO70MOChq68rWeVWOVqA6I=' 'sha256-o8u3Py6kGQu2xLNwP8BfrHqKaR4unaeHnZ1F2z7ZxHA=' 'sha256-D1ZLxfbzW100pLAykI7JPsJvbZyjbrdsYayxIcefUO4=' 'sha256-MoEJ36AsWfLXYgotAh+ozIten/17Lbv8hlsl2ABL5PM=' 'sha256-MTDRqdAd65iTQ2SMxpidUm7wh2flwBcFliYTToIFvyg=' 'sha256-wfvGfguJekm9gP1sfyXBP6Qt39X9skeSI9lTC3cXDh8=' 'sha256-uYlqqULBDfa53iHO3uV1RHWwmZ78MXInmg2UrqmoVyo=' 'sha256-jt87/HDnrpJ8sp8LO/22cbaBi+ark6IqukFYAmjs4Pk=' 'sha256-3aRNijr/QULvNVVM4qJYqmsr7fKTGsAtEzKOnaIuYmo=' 'sha256-ocQXzMIEWKVa2JqJGpTVUiN4fq3nHOuccpsUM08swdw=' 'sha256-jZG2B2yw2jWlFcMIJ9/3Rm8iqvNFJiPNLOR83uiOxYk=' 'sha256-slGfLGJCbXw7WvnZRDVWMcvVxYzTWeeGj3ArmBRmRf8=' 'sha256-rOn/UAlsctcEDNouFNSnr9LXGJ5q9RxbIUiRbr2Q5Oc=' 'sha256-snLVi5yRNKmIS2CKKK2VpRYP+sJuiZvoRRS9QX8yquY=' 'sha256-QsGv9+kx4R+GBRC/6Na4GqYYglXs9y5ekrNiS2EfoJo=' 'sha256-zjzy7oqyUnh5DByTmYFxv5/i96teIZ1AvqldlJDiets=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://*.sharepoint.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://tessdata.projectnaptha.com; worker-src 'self' blob: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; frame-src blob: https://login.microsoftonline.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <script>
 /* Frame guard: do not run inside a page from another origin (clickjacking). A same-origin frame (Microsoft sign-in renewal) is fine. */
@@ -3916,7 +3916,7 @@ function renderDash(){
   const wait = it=>{ const f = lastDate(it, stageIndex(it)); return f ? Math.max(0, daysBetween(f, today())) : 0; };
   const waiting = active.filter(it=>wait(it) > 30).length;
   const closing = live.filter(it=>{ if(!needsTender(it) || it.stages?.tenderClose?.done) return false; const cd = closeDateOf(it); if(!cd) return false; const d = daysBetween(today(), cd); return d >= 0 && d <= 3; }).length;
-  const docs = done.filter(it=>!allDocs(it)).length, noType = live.filter(it=>!it.category).length;
+  const docs = done.filter(it=>!allDocs(it) || !partsOk(it)).length, noType = live.filter(it=>!it.category).length;
   const spans = done.map(it=>[it.stages?.s601?.date, it.stages?.inv?.date]).filter(x=>x[0] && x[1]);
   const avg = spans.length ? spans.reduce((a, x)=>a + Math.max(0, daysBetween(x[0], x[1])), 0) / spans.length : 0;
   const last30 = done.filter(it=>{ const e = it.stages?.inv?.date; if(!e) return false; const d = daysBetween(e, today()); return d >= 0 && d <= 30; }).length;
@@ -3929,7 +3929,7 @@ function renderDash(){
       <div class="perf"><div><b>${last30}</b><span>selesai dalam 30 hari</span></div><div><b>${(Math.round(avg * 10) / 10).toLocaleString("en-GB")}</b><span>hari purata untuk siap</span></div><div><b>${done.length}</b><span>selesai kesemuanya</span></div></div>
     </div>`;
   host.querySelectorAll(".att-row").forEach(b=>b.onclick = ()=>{
-    const k = b.dataset.k; filter = k === "docs" ? "done" : "active";
+    const k = b.dataset.k; filter = k === "docs" ? "docs" : "active";
     if(k === "wait") $("#sort").value = "wait";
     if(k === "type") $("#fCat").value = "_none";
     render(); hdSetView("list");
@@ -3965,6 +3965,7 @@ function render(){
   list = filter==="notappr" ? list.filter(saRejected) : list.filter(it=>!saRejected(it));   // not-approved purchases only appear in their own tab
   if(filter==="active") list = list.filter(it=>isLive(it) && stageIndex(it)<STAGES.length);
   else if(filter==="done") list = list.filter(it=>isLive(it) && stageIndex(it)===STAGES.length);
+  else if(filter==="docs") list = list.filter(it=>isLive(it) && stageIndex(it)===STAGES.length && (!allDocs(it) || !partsOk(it)));
   else if(filter==="cancelled") list = list.filter(it=>cancelIdx(it)>=0);
   else if(filter==="appr") list = list.filter(it=>isLive(it) && (saState(it)==="pending" || apprState(it)==="pending"));
   else if(filter==="notappr"){ /* already limited above */ }
@@ -3986,7 +3987,7 @@ function render(){
   const note = $("#filterNote");
   { const cb = $("#btnClearF"); if(cb) cb.hidden = !(filter!=="all" || $("#q").value.trim() || $("#fCat").value || $("#fMethod").value || $("#fBy").value); }
   if(filter!=="all"){
-    const name = filter==="done" ? "Selesai" : filter==="active" ? "Dalam proses" : filter==="cancelled" ? "Dibatalkan" : filter==="appr" ? "Menunggu kelulusan Bos" : filter==="notappr" ? "Tidak diluluskan" : filter.startsWith("bh:") ? (p=>p.h ? `${p.h.t.split(" - ")[0]} ${p.h.t.split(" - ").slice(-1)[0]}, ${CAT_LABEL[p.c]} ${p.y}` : "Tajuk Perbelanjaan")(parseBh(filter)) : "Di langkah "+STAGES[Number(filter)].code;
+    const name = filter==="docs" ? mnT("Dokumen belum lengkap", "Documents incomplete") : filter==="done" ? "Selesai" : filter==="active" ? "Dalam proses" : filter==="cancelled" ? "Dibatalkan" : filter==="appr" ? "Menunggu kelulusan Bos" : filter==="notappr" ? "Tidak diluluskan" : filter.startsWith("bh:") ? (p=>p.h ? `${p.h.t.split(" - ")[0]} ${p.h.t.split(" - ").slice(-1)[0]}, ${CAT_LABEL[p.c]} ${p.y}` : "Tajuk Perbelanjaan")(parseBh(filter)) : "Di langkah "+STAGES[Number(filter)].code;
     note.innerHTML = `Paparan: ${esc(name)} <button type="button" id="clr">Papar semua</button>`;
     $("#clr").onclick=()=>{filter="all";render();};
   } else note.textContent = list.length===items.length ? `${items.length} pembelian` : `${list.length} daripada ${items.length} pembelian`;
