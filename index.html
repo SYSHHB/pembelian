@@ -2,7 +2,7 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lSdpPY5/wfOYRrIgedYUuEO70MOChq68rWeVWOVqA6I=' 'sha256-o8u3Py6kGQu2xLNwP8BfrHqKaR4unaeHnZ1F2z7ZxHA=' 'sha256-D1ZLxfbzW100pLAykI7JPsJvbZyjbrdsYayxIcefUO4=' 'sha256-MoEJ36AsWfLXYgotAh+ozIten/17Lbv8hlsl2ABL5PM=' 'sha256-MTDRqdAd65iTQ2SMxpidUm7wh2flwBcFliYTToIFvyg=' 'sha256-0OPAj6P12bDpFzi8wbJFsD+gtywX7dcFbn6u2E2BWrc=' 'sha256-uYlqqULBDfa53iHO3uV1RHWwmZ78MXInmg2UrqmoVyo=' 'sha256-jt87/HDnrpJ8sp8LO/22cbaBi+ark6IqukFYAmjs4Pk=' 'sha256-3aRNijr/QULvNVVM4qJYqmsr7fKTGsAtEzKOnaIuYmo=' 'sha256-ocQXzMIEWKVa2JqJGpTVUiN4fq3nHOuccpsUM08swdw=' 'sha256-jZG2B2yw2jWlFcMIJ9/3Rm8iqvNFJiPNLOR83uiOxYk=' 'sha256-slGfLGJCbXw7WvnZRDVWMcvVxYzTWeeGj3ArmBRmRf8=' 'sha256-rOn/UAlsctcEDNouFNSnr9LXGJ5q9RxbIUiRbr2Q5Oc=' 'sha256-snLVi5yRNKmIS2CKKK2VpRYP+sJuiZvoRRS9QX8yquY=' 'sha256-QsGv9+kx4R+GBRC/6Na4GqYYglXs9y5ekrNiS2EfoJo=' 'sha256-zjzy7oqyUnh5DByTmYFxv5/i96teIZ1AvqldlJDiets=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://*.sharepoint.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://tessdata.projectnaptha.com; worker-src 'self' blob: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; frame-src blob: https://login.microsoftonline.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lSdpPY5/wfOYRrIgedYUuEO70MOChq68rWeVWOVqA6I=' 'sha256-o8u3Py6kGQu2xLNwP8BfrHqKaR4unaeHnZ1F2z7ZxHA=' 'sha256-D1ZLxfbzW100pLAykI7JPsJvbZyjbrdsYayxIcefUO4=' 'sha256-MoEJ36AsWfLXYgotAh+ozIten/17Lbv8hlsl2ABL5PM=' 'sha256-MTDRqdAd65iTQ2SMxpidUm7wh2flwBcFliYTToIFvyg=' 'sha256-k5mnHR4+/nd45tI9IE9Su+4j8jzwo3PArbDzet5pyOQ=' 'sha256-uYlqqULBDfa53iHO3uV1RHWwmZ78MXInmg2UrqmoVyo=' 'sha256-jt87/HDnrpJ8sp8LO/22cbaBi+ark6IqukFYAmjs4Pk=' 'sha256-3aRNijr/QULvNVVM4qJYqmsr7fKTGsAtEzKOnaIuYmo=' 'sha256-ocQXzMIEWKVa2JqJGpTVUiN4fq3nHOuccpsUM08swdw=' 'sha256-jZG2B2yw2jWlFcMIJ9/3Rm8iqvNFJiPNLOR83uiOxYk=' 'sha256-slGfLGJCbXw7WvnZRDVWMcvVxYzTWeeGj3ArmBRmRf8=' 'sha256-rOn/UAlsctcEDNouFNSnr9LXGJ5q9RxbIUiRbr2Q5Oc=' 'sha256-snLVi5yRNKmIS2CKKK2VpRYP+sJuiZvoRRS9QX8yquY=' 'sha256-QsGv9+kx4R+GBRC/6Na4GqYYglXs9y5ekrNiS2EfoJo=' 'sha256-zjzy7oqyUnh5DByTmYFxv5/i96teIZ1AvqldlJDiets=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://*.sharepoint.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://tessdata.projectnaptha.com; worker-src 'self' blob: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; frame-src blob: https://login.microsoftonline.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <script>
 /* Frame guard: do not run inside a page from another origin (clickjacking). A same-origin frame (Microsoft sign-in renewal) is fine. */
@@ -3781,7 +3781,7 @@ function isRangeQty(q){ q = String(q == null ? "" : q).trim(); return q !== "" &
 function manualTotal(){ return true; }
 function bestAmountBase(it){
   if(it && it.method === "Sewaan" && it.rental) return rentalYearAmount(it.rental);
-  const inv=it.stages?.inv?.amount, po=it.stages?.indent?.amount, q=it.stages?.s602?.amount;
+  const inv=invTotal(it), po=it.stages?.indent?.amount, q=it.stages?.s602?.amount;
   return Number(inv||po||q||itemsTotal(it.lines)||it.stages?.s601?.amount||0);
 }
 /* Extra 601 forms for tender / quotation purchases: Variation order and Add budget, each with its own items and budget head */
@@ -3795,7 +3795,7 @@ function extrasOf(it){
   return out;
 }
 function voOf(it){ const e = extrasOf(it); return e.length ? {amt: e.reduce((a, x)=>a + x.amt, 0), list: e} : null; }
-function voIncluded(it, vo){ const fin = Number(it.stages?.inv?.amount || it.stages?.indent?.amount || it.stages?.s602?.amount || 0); return fin > 0 && fin >= itemsTotal(it.lines || []) + vo.amt - 0.005; }
+function voIncluded(it, vo){ const fin = Number(invTotal(it) || it.stages?.indent?.amount || it.stages?.s602?.amount || 0); return fin > 0 && fin >= itemsTotal(it.lines || []) + vo.amt - 0.005; }
 function bestAmount(it){ const base = bestAmountBase(it), vo = voOf(it); return vo && !voIncluded(it, vo) ? base + vo.amt : base; }
 function headShare(it, head){
   const vo = voOf(it); let main = bestAmountBase(it); if(vo && voIncluded(it, vo)) main = Math.max(0, main - vo.amt);
@@ -4274,7 +4274,31 @@ function stepsHTML(it){
   if(it && it.method === "Sewaan") return rentalHTML(it);
   const cur = stageIndex(it);
   const toner = isOrderM(it);
-  return (toner ? tonerLinkHTML(it) : minitHTML(it) + tenderHTML(it)) + STAGES.map((s,i)=>stageCard(it, s, i, cur, toner)).join("");
+  return (toner ? tonerLinkHTML(it) : minitHTML(it) + tenderHTML(it)) + STAGES.map((s,i)=>stageCard(it, s, i, cur, toner)).join("") + partsHTML(it);
+}
+/* ---------- Partial delivery / partial invoice: ticking either adds another DO + Invoice part (do2/inv2, do3/inv3 ...) ---------- */
+const PART_MAX = 10;
+const partK = (base, n)=> n <= 1 ? base : base + n;
+function partsOf(stages){ const st = stages || {}; let n = 1; while(n < PART_MAX && ((st[partK("do", n)] || {}).partial || (st[partK("inv", n)] || {}).partial)) n++; return n; }
+function partStep(base, n){ const b = STAGES.find(x=>x.k === base); return n <= 1 ? b : {...b, k: partK(base, n), code: b.code + " " + n, what: b.what + " (bahagian " + n + ")"}; }
+function invTotal(it){ const st = (it && it.stages) || {}; let t = 0; for(let p = 1; p <= partsOf(st); p++) t += Number((st[partK("inv", p)] || {}).amount || 0); return t; }
+function partsOk(it){ const st = (it && it.stages) || {}; for(let p = 2; p <= partsOf(st); p++) for(const b of ["do", "inv"]){ const x = st[partK(b, p)] || {}; if(!x.done || !(x.files || []).length) return false; } return true; }
+function partTickHTML(k, st){
+  const m = /^(do|inv)\d*$/.exec(k); if(!m) return "";
+  const dl = m[1] === "do";
+  const lab = dl ? mnT("Penghantaran Separa (Partial Delivery)", "Partial Delivery") : mnT("Invois Separa (Partial Invoice)", "Partial Invoice");
+  const det = dl ? mnT("Butiran penghantaran separa", "Partial delivery details") : mnT("Butiran invois separa", "Partial invoice details");
+  const ph = dl ? mnT("cth. 5 daripada 10 unit dihantar, baki menyusul", "e.g. 5 of 10 units delivered, balance to follow") : mnT("cth. Invois 50% pertama", "e.g. first 50% invoice");
+  return `<label class="chk vo-tick full"><input type="checkbox" data-f="partial" ${st.partial ? "checked" : ""}> ${esc(lab)}</label>` + (st.partial ? `<label class="f full">${esc(det)}<input data-f="partialNote" placeholder="${esc(ph)}" value="${esc(st.partialNote)}"></label>` : "");
+}
+function partsHTML(it){
+  const n = partsOf(it.stages); if(n < 2) return "";
+  const di = STAGES.findIndex(x=>x.k === "do"), ii = STAGES.findIndex(x=>x.k === "inv");
+  let h = "";
+  for(let p = 2; p <= n; p++) h += stageCard(it, partStep("do", p), di, -1, false) + stageCard(it, partStep("inv", p), ii, -1, false);
+  const tot = invTotal(it), ind = Number(it.stages?.indent?.amount || 0);
+  if(tot > 0 || ind > 0) h += `<div class="gap">${esc(mnT("Jumlah semua invois", "Total of all invoices"))}: B$ ${tot.toFixed(2)}${ind > 0 ? ` ${esc(mnT("daripada Indent", "of Indent"))} B$ ${ind.toFixed(2)} (${esc(mnT("baki", "balance"))} B$ ${(ind - tot).toFixed(2)})` : ""}</div>`;
+  return h;
 }
 function stageCard(it, s, i, cur, toner){
     if(toner && s.k === "s601") return "";
@@ -4289,7 +4313,7 @@ function stageCard(it, s, i, cur, toner){
         <div class="card-top">
           <strong>${esc(s.code)}<small>${esc(s.what)}</small></strong>
           ${toner && (s.k==="s602" || s.k==="t607") ? `<button type="button" class="btn mini r-print" data-tprint="${s.k==="s602"?"602":"607"}">${s.k==="s602"?"Cetak Borang 602":"Cetak T-607"}</button>` : ""}
-          <span class="chks"><label class="chk"><input type="checkbox" data-f="done" ${st.done?"checked":""}> ${"Selesai"}</label><label class="chk cancel"><input type="checkbox" data-f="cancelled" ${st.cancelled?"checked":""}> Batal</label></span>
+          <span class="chks"><label class="chk"><input type="checkbox" data-f="done" ${st.done?"checked":""}> ${"Selesai"}</label>${/^(do|inv)\d+$/.test(s.k) ? "" : `<label class="chk cancel"><input type="checkbox" data-f="cancelled" ${st.cancelled?"checked":""}> Batal</label>`}</span>
         </div>
         <div class="fields">
           ${toner && s.k==="s602" ? `<div class="items-slot full"></div><label class="f full">Ulasan mengenai keperluan / penyediaan kerja<textarea name="notes" rows="3">${esc(it.notes)}</textarea></label>` : ""}
@@ -4297,15 +4321,17 @@ function stageCard(it, s, i, cur, toner){
  ${s.k==="s601" && needsMinit(it) ? XKINDS.map(K=>`<label class="chk vo-tick full"><input type="checkbox" data-f="${K.on}" ${st[K.on]?"checked":""}> ${K.tick}</label>`).join("") : ""} ${s.k==="s601" ? apprBoxHTML() : ""} ${s.k==="s601" ? s601FilesHTML(isHolderM(it)) : ""} ${s.k==="s602" ? `<label class="f">Nama Syarikat<input name="supplier"${toner ? ' list="tvList"' : ""} value="${esc(supplierVal(it))}"></label><label class="f">No Sijil Pembekal<input name="supplierCert" placeholder="cth. YSHHB/SP/260017" value="${esc(it.supplierCert || CERT_PREFIX)}"></label>` : ""}
           ${s.fields.map(f0=>{ let f = f0, sv = st;
             if(f0.prefixFn){ f = {...f0, prefix: f0.prefixFn(it)}; const cur = String(st[f0.k]||"").trim().toUpperCase(); if(/^YSHHB-PO-(S-|M-)?$/.test(cur)) sv = {...st, [f0.k]: ""}; }
-            if(s.k==="inv" && f0.k==="date" && !st.date && it.stages?.do?.date) sv = {...st, date: it.stages.do.date};
+            if(/^inv\d*$/.test(s.k) && f0.k==="date" && !st.date && it.stages?.[s.k.replace("inv", "do")]?.date) sv = {...st, date: it.stages[s.k.replace("inv", "do")].date};
+            if(/^inv\d*$/.test(s.k) && f0.k==="amount" && (s.k !== "inv" || st.partial || partsOf(it.stages) > 1)){ f = {...f, mirror: undefined, label: "Jumlah Invois (B$)"}; }
             return fieldHTML(f, f.mirror ? {...sv, [f.k]: mirrorVal(it, f.mirror)} : (f.def && !sv[f.k]) ? {...sv, [f.k]: it[f.def]||""} : sv); }).join("")}
+          ${partTickHTML(s.k, st)}
           ${officerFieldHTML(s.k, st)}
           <label class="f full">${"Catatan"}<input data-f="note" value="${esc(st.note)}"></label>
         </div>
         ${s.k==="s601" ? "" : filesHTML(s.k)}
         ${gap?`<div class="gap">${gap}</div>`:""}
       </div>
-    </div>` + (s.k==="s601" ? voHTML(it, st) : "") + (st.cancelled ? boxHTML(CANCEL, it) : "");
+    </div>` + (s.k==="s601" ? voHTML(it, st) : "") + (st.cancelled && !/\d$/.test(s.k) ? boxHTML(CANCEL, it) : "");
 }
 function readSteps(){
   const out = {};
@@ -4354,6 +4380,15 @@ function mirrorVal(it, path){
 }
 const ITEMS_BLOCK = document.getElementById("itemsBlock");
 function wireSteps(){ try{ mnCheckWarn(); }catch(e){} document.querySelectorAll("#steps [data-tprint]").forEach(b=>b.onclick=()=>openPrint(b.dataset.tprint)); try{ rentalWire(); }catch(e){} try{ tonerWire(); }catch(e){}
+  document.querySelectorAll('#steps [data-f="partial"]').forEach(c=>c.onchange=()=>{
+    if(!c.checked){
+      const el = c.closest(".step"), m = /^(do|inv)(\d*)$/.exec(el ? el.dataset.k : ""), n = m ? (+m[2] || 1) : 0;
+      const nx = ["do", "inv"].map(b=>document.querySelector(`#steps .step[data-k="${partK(b, n + 1)}"]`)).filter(Boolean);
+      const used = nx.some(x=>(draftFiles[x.dataset.k] || []).length || [...x.querySelectorAll("input[data-f]")].some(i=>i.type !== "checkbox" && i.value.trim()));
+      if(used && !confirm(mnT("Bahagian DO dan Invois seterusnya mempunyai data. Jika penanda ini dibuang, data itu akan dipadam semasa simpan. Teruskan?", "The next DO and Invoice part has data. Unticking will remove it when you save. Continue?"))){ c.checked = true; return; }
+    }
+    refreshSteps();
+  });
   { const dd = document.querySelector('#steps .step[data-k="do"] [data-f="date"]'), id = document.querySelector('#steps .step[data-k="inv"] [data-f="date"]');
     if(dd && id){ dd.dataset.prev = dd.value; dd.addEventListener("change", ()=>{ if(!id.value || id.value===dd.dataset.prev) id.value = dd.value; dd.dataset.prev = dd.value; }); } }
   document.querySelectorAll("#steps [data-readl]").forEach(b=>b.onclick=async()=>{ const [k,i] = b.dataset.readl.split(":"); const f = (draftFiles[k]||[])[+i]; if(!f) return; b.disabled = true; b.textContent = "Membaca…"; try{ const blob = await (await fetchFile(f.url)).blob(); await fillFromLetters([new File([blob], f.name, {type: blob.type})]); }catch(e){ toast("Fail ini tidak dapat dibaca. Cuba muat naik semula."); b.disabled = false; b.textContent = "Baca surat"; } });
@@ -4709,6 +4744,7 @@ function fillDialog(it){
   draftExtra = {};
   [...STAGES, ...MINIT, ...BOXES].forEach(s=>draftExtra[s.k] = {...(it.stages?.[s.k]||{})}); draftExtra.vo601 = {...(it.stages?.vo601||{})}; draftExtra.tb601 = {...(it.stages?.tb601||{})};
   [...STAGES, ...MINIT, ...BOXES].forEach(s=>draftFiles[s.k] = (it.stages?.[s.k]?.files||[]).slice());
+  Object.keys(it.stages||{}).filter(k=>/^(do|inv)\d+$/.test(k)).forEach(k=>{ draftFiles[k] = (it.stages[k].files||[]).slice(); draftExtra[k] = {...it.stages[k]}; });
   draftFiles.req601 = (it.stages?.req601?.files||[]).slice(); draftFiles.cancelMinit = (it.stages?.cancelMinit?.files||[]).slice(); draftExtra.cancelMinit = {...(it.stages?.cancelMinit||{})};
   rentalLoad(it); stagesBackup = JSON.parse(JSON.stringify(it.stages||{}));
   draftLink = {tenderId: it.tenderId || "", tenderTitle: it.tenderTitle || "", tenderVendors: it.tenderVendors || []}; tonerDraft = {...(it.toner || {})}; draftKind = it.method === "Sewaan" && it.tenderFirst ? (it.leaseKind === undefined ? "new" : it.leaseKind) : ""; draftNext = it.next || (it.method === "Sewaan" && !it.tenderFirst ? "Sewaan" : ""); draftBill = it.method === "Sewaan" && it.rental && it.rental.bill ? it.rental.bill : ""; draftTelco = draftBill || it.telco || "";
@@ -4966,7 +5002,7 @@ const ATTACH_STEPS = ["s601","req601","refTender","cancelMinit","rTender","rAwar
 const DOC_STAGES = () => STAGES.filter(s=>DOC_STEPS.includes(s.k));
 function docCount(it){ return DOC_STAGES().filter(s=>(it.stages?.[s.k]?.files||[]).length).length; }
 function allDocs(it){ return it && (it.method === "Sewaan" || isHolderM(it)) ? true : docCount(it)===DOC_STEPS.length; }
-function isComplete(it){ if(isHolderM(it)) return isLive(it) && minitOk(it); if(it && it.method === "Sewaan") return isLive(it) && !!(it.rental && it.rental.done); return isLive(it) && stageIndex(it)===STAGES.length && allDocs(it) && minitOk(it); }
+function isComplete(it){ if(isHolderM(it)) return isLive(it) && minitOk(it); if(it && it.method === "Sewaan") return isLive(it) && !!(it.rental && it.rental.done); return isLive(it) && stageIndex(it)===STAGES.length && allDocs(it) && minitOk(it) && partsOk(it); }
 function nameOf(it){ return it.title||"Untitled"; }
 function loadSeen(){ try{ return new Set(JSON.parse(localStorage.getItem(SEEN_KEY)||"[]")); }catch(e){ return new Set(); } }
 function saveSeen(s){ try{ localStorage.setItem(SEEN_KEY, JSON.stringify([...s].slice(-500))); }catch(e){} }
@@ -5072,7 +5108,7 @@ function updDocProg(it){
   const el = $("#docProg");
   el.className = "docprog" + (n===DOC_STEPS.length ? " all" : "");
   el.textContent = n===DOC_STEPS.length
-    ? (stageIndex(it)===STAGES.length ? "Dokumen Indent, DO dan Invois telah dimuat naik dan setiap langkah selesai. Pembelian ini selesai." : "Dokumen Indent, DO dan Invois telah dimuat naik. Tandakan langkah yang tinggal sebagai selesai.")
+    ? (stageIndex(it)===STAGES.length && partsOk(it) ? "Dokumen Indent, DO dan Invois telah dimuat naik dan setiap langkah selesai. Pembelian ini selesai." : partsOk(it) ? "Dokumen Indent, DO dan Invois telah dimuat naik. Tandakan langkah yang tinggal sebagai selesai." : "Dokumen Indent, DO dan Invois telah dimuat naik. Bahagian DO / Invois tambahan masih memerlukan fail dan tanda Selesai.")
     : `Dokumen dimuat naik: ${n} daripada ${DOC_STEPS.length} (Indent, DO, Invois). Masih diperlukan: ${miss.join(", ")}.`;
 }
 function celebrate(it){
@@ -5760,6 +5796,7 @@ function docFiles(k){
     const cur = editingId ? items.find(x=>x.id === editingId) : null, tid = (cur && cur.tenderId) || (draftLink && draftLink.tenderId) || "", t = tid ? items.find(x=>x.id === tid) : null;
     return ((t && t.stages && t.stages.s601 && t.stages.s601.files) || []).slice();
   }
+  if(k === "do" || k === "inv"){ const out = []; for(let p = 1; p <= PART_MAX; p++) out.push(...(draftFiles[partK(k, p)] || [])); return out; }
   return (k === "s602" ? [...(draftFiles.s601 || []), ...(draftFiles.s602 || [])] : (draftFiles[k] || [])).slice();
 }
 function updDocBtns(){
@@ -5953,7 +5990,7 @@ function odMsg(code, name){
   }
 }
 function odSync(rec, file, k, title){
-  const code = ({req601: "601 Permintaan", rTender: "Sewaan Dokumen Tender", rAward: "Sewaan Surat Setuju Terima", r601: "Sewaan 601", r602: "Sewaan 602", rAccept: "Sewaan Surat Penerimaan", rIndent: "Sewaan Indent", rDO: "Sewaan DO", rInv: "Sewaan Invois", rT601: "Sewaan Tender 601", rT602: "Sewaan Tender 602", rTInd: "Sewaan Tender Indent", rTDO: "Sewaan Tender DO"})[k] || (/^p\d+_/.test(k) ? "Sewaan " + k.replace("_", " ") : "") || [...STAGES, ...MINIT, ...BOXES].find(s=>s.k===k)?.code || k;
+  const code = ({req601: "601 Permintaan", rTender: "Sewaan Dokumen Tender", rAward: "Sewaan Surat Setuju Terima", r601: "Sewaan 601", r602: "Sewaan 602", rAccept: "Sewaan Surat Penerimaan", rIndent: "Sewaan Indent", rDO: "Sewaan DO", rInv: "Sewaan Invois", rT601: "Sewaan Tender 601", rT602: "Sewaan Tender 602", rTInd: "Sewaan Tender Indent", rTDO: "Sewaan Tender DO"})[k] || (/^p\d+_/.test(k) ? "Sewaan " + k.replace("_", " ") : "") || [...STAGES, ...MINIT, ...BOXES].find(s=>s.k===k)?.code || (/^(do|inv)\d+$/.test(k) ? STAGES.find(s=>s.k===k.replace(/\d+$/, "")).code + " " + k.replace(/^\D+/, "") : k);
   const t = title || ($("#frm").title ? $("#frm").title.value : "");
   odUpload(file, code, t).then(res=>{
     if(res.ok){
@@ -9064,7 +9101,7 @@ const RENTAL_EXISTING = [["rTender", "Dokumen Tender", "Tender Document"], ["rT6
 const RENTAL_PAY_FILES = [["601", "601", "601"], ["min", "Minit", "Minute"], ["602", "602", "602"], ["607", "T-607", "T-607"], ["ind", "Indent", "Indent"], ["do", "Nota Penghantaran (DO)", "Delivery Order"], ["inv", "Invois", "Invoice"]];
 const RENTAL_TOP = ["rTender", "rT601"];
 const RENTAL_LEGACY = {r601: "601", r602: "602", rIndent: "ind", rDO: "do", rInv: "inv"};
-const attachOK = k=>ATTACH_STEPS.includes(k) || /^p\d+_(601|min|602|607|ind|do|inv)$/.test(k);
+const attachOK = k=>ATTACH_STEPS.includes(k) || /^p\d+_(601|min|602|607|ind|do|inv)$/.test(k) || /^(do|inv)\d+$/.test(k);
 let rentalDraft = {}, stagesBackup = {};
 function monthNum(ym){ const m = /^(\d{4})-(\d{2})$/.exec(ym || ""); return m ? (+m[1]) * 12 + (+m[2]) - 1 : null; }
 function monthStr(n){ return Math.floor(n / 12) + "-" + String(n % 12 + 1).padStart(2, "0"); }
