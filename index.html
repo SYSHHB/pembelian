@@ -2,7 +2,7 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lSdpPY5/wfOYRrIgedYUuEO70MOChq68rWeVWOVqA6I=' 'sha256-o8u3Py6kGQu2xLNwP8BfrHqKaR4unaeHnZ1F2z7ZxHA=' 'sha256-D1ZLxfbzW100pLAykI7JPsJvbZyjbrdsYayxIcefUO4=' 'sha256-MoEJ36AsWfLXYgotAh+ozIten/17Lbv8hlsl2ABL5PM=' 'sha256-MTDRqdAd65iTQ2SMxpidUm7wh2flwBcFliYTToIFvyg=' 'sha256-wfvGfguJekm9gP1sfyXBP6Qt39X9skeSI9lTC3cXDh8=' 'sha256-uYlqqULBDfa53iHO3uV1RHWwmZ78MXInmg2UrqmoVyo=' 'sha256-jt87/HDnrpJ8sp8LO/22cbaBi+ark6IqukFYAmjs4Pk=' 'sha256-3aRNijr/QULvNVVM4qJYqmsr7fKTGsAtEzKOnaIuYmo=' 'sha256-ocQXzMIEWKVa2JqJGpTVUiN4fq3nHOuccpsUM08swdw=' 'sha256-jZG2B2yw2jWlFcMIJ9/3Rm8iqvNFJiPNLOR83uiOxYk=' 'sha256-slGfLGJCbXw7WvnZRDVWMcvVxYzTWeeGj3ArmBRmRf8=' 'sha256-rOn/UAlsctcEDNouFNSnr9LXGJ5q9RxbIUiRbr2Q5Oc=' 'sha256-snLVi5yRNKmIS2CKKK2VpRYP+sJuiZvoRRS9QX8yquY=' 'sha256-QsGv9+kx4R+GBRC/6Na4GqYYglXs9y5ekrNiS2EfoJo=' 'sha256-zjzy7oqyUnh5DByTmYFxv5/i96teIZ1AvqldlJDiets=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://*.sharepoint.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://tessdata.projectnaptha.com; worker-src 'self' blob: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; frame-src blob: https://login.microsoftonline.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lSdpPY5/wfOYRrIgedYUuEO70MOChq68rWeVWOVqA6I=' 'sha256-o8u3Py6kGQu2xLNwP8BfrHqKaR4unaeHnZ1F2z7ZxHA=' 'sha256-D1ZLxfbzW100pLAykI7JPsJvbZyjbrdsYayxIcefUO4=' 'sha256-MoEJ36AsWfLXYgotAh+ozIten/17Lbv8hlsl2ABL5PM=' 'sha256-MTDRqdAd65iTQ2SMxpidUm7wh2flwBcFliYTToIFvyg=' 'sha256-gge+5hitSWXKbVFHrBB3jx/X0iQ83T0EQxL2zjbuAZY=' 'sha256-uYlqqULBDfa53iHO3uV1RHWwmZ78MXInmg2UrqmoVyo=' 'sha256-jt87/HDnrpJ8sp8LO/22cbaBi+ark6IqukFYAmjs4Pk=' 'sha256-3aRNijr/QULvNVVM4qJYqmsr7fKTGsAtEzKOnaIuYmo=' 'sha256-ocQXzMIEWKVa2JqJGpTVUiN4fq3nHOuccpsUM08swdw=' 'sha256-jZG2B2yw2jWlFcMIJ9/3Rm8iqvNFJiPNLOR83uiOxYk=' 'sha256-slGfLGJCbXw7WvnZRDVWMcvVxYzTWeeGj3ArmBRmRf8=' 'sha256-rOn/UAlsctcEDNouFNSnr9LXGJ5q9RxbIUiRbr2Q5Oc=' 'sha256-snLVi5yRNKmIS2CKKK2VpRYP+sJuiZvoRRS9QX8yquY=' 'sha256-QsGv9+kx4R+GBRC/6Na4GqYYglXs9y5ekrNiS2EfoJo=' 'sha256-zjzy7oqyUnh5DByTmYFxv5/i96teIZ1AvqldlJDiets=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://*.sharepoint.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://tessdata.projectnaptha.com; worker-src 'self' blob: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; frame-src blob: https://login.microsoftonline.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <script>
 /* Frame guard: do not run inside a page from another origin (clickjacking). A same-origin frame (Microsoft sign-in renewal) is fine. */
@@ -4277,6 +4277,24 @@ function stepsHTML(it){
   const toner = isOrderM(it);
   return (toner ? tonerLinkHTML(it) : minitHTML(it) + tenderHTML(it)) + STAGES.map((s,i)=>stageCard(it, s, i, cur, toner)).join("") + partsHTML(it);
 }
+/* ---------- Indent ready: ask whether the vendor has been informed; if not, warn and keep a reminder on the card ---------- */
+let indAsking = false;
+function indentAsk(){
+  const x = draftExtra.indent || {}; if(indAsking || x.vendorInformed === true) return;
+  indAsking = true;
+  const d = document.createElement("dialog");
+  d.style.cssText = "max-width:min(460px,92vw);width:100%;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink)";
+  const btn = "padding:10px 22px;border-radius:10px;border:1px solid var(--line);font-weight:700;cursor:pointer;font-size:14.5px;";
+  const show = (title, msg, btns)=>{ d.innerHTML = `<h3 style="margin:0 0 8px;font-size:18px"></h3><p style="margin:0 0 18px;line-height:1.5"></p><div style="display:flex;gap:10px;justify-content:flex-end"></div>`; d.querySelector("h3").textContent = title; d.querySelector("p").textContent = msg; btns.forEach(([t, f, pri])=>{ const b = document.createElement("button"); b.type = "button"; b.style.cssText = btn + (pri ? "background:var(--accent);color:#06140c;border-color:var(--accent)" : "background:none;color:var(--ink)"); b.textContent = t; b.onclick = f; d.querySelector("div").appendChild(b); }); };
+  const close = ()=>{ indAsking = false; try{ d.close(); }catch(e){} d.remove(); refreshSteps(); };
+  const set = v=>{ (draftExtra.indent ||= {}).vendorInformed = v; };
+  d.addEventListener("cancel", e=>{ e.preventDefault(); });
+  show(mnT("Indent sedia", "Indent ready"), mnT("Indent sudah sedia. Sudahkah anda memaklumkan kepada vendor?", "Indent is ready. Have you already informed the vendor?"), [
+    [mnT("Tidak", "No"), ()=>{ set(false); show(mnT("Amaran", "Warning"), mnT("Vendor mesti dimaklumkan bahawa Indent sudah dikeluarkan. Sila maklumkan vendor secepat mungkin.", "The vendor must be told that the Indent has already been issued. Please inform the vendor as soon as possible."), [[mnT("Faham", "Understood"), close, true]]); }],
+    [mnT("Ya", "Yes"), ()=>{ set(true); close(); }, true]
+  ]);
+  document.body.appendChild(d); d.showModal();
+}
 /* ---------- Partial delivery / partial invoice: ticking either adds another DO + Invoice part (do2/inv2, do3/inv3 ...) ---------- */
 const PART_MAX = 10;
 const partK = (base, n)=> n <= 1 ? base : base + n;
@@ -4328,6 +4346,7 @@ function stageCard(it, s, i, cur, toner){
             if(/^inv\d*$/.test(s.k) && f0.k==="date" && !st.date && it.stages?.[s.k.replace("inv", "do")]?.date) sv = {...st, date: it.stages[s.k.replace("inv", "do")].date};
             if(/^inv\d*$/.test(s.k) && f0.k==="amount" && (s.k !== "inv" || st.partial || partsOf(it.stages) > 1)){ f = {...f, mirror: undefined, label: "Jumlah Invois (B$)"}; }
             return fieldHTML(f, f.mirror ? {...sv, [f.k]: mirrorVal(it, f.mirror)} : (f.def && !sv[f.k]) ? {...sv, [f.k]: it[f.def]||""} : sv); }).join("")}
+          ${s.k === "indent" && st.vendorInformed === false && (st.done || (st.files || []).length || (draftFiles.indent || []).length) ? `<div class="full" style="color:var(--now);font-weight:700;display:flex;gap:10px;align-items:center;flex-wrap:wrap">\u26A0 ${esc(mnT("Vendor belum dimaklumkan bahawa Indent sudah dikeluarkan.", "The vendor has not yet been told the Indent is issued."))} <button type="button" class="btn mini" data-vinf>${esc(mnT("Vendor sudah dimaklumkan", "Vendor informed"))}</button></div>` : ""}
           ${partTickHTML(s.k, st)}
           ${officerFieldHTML(s.k, st)}
           <label class="f full">${"Catatan"}<input data-f="note" value="${esc(st.note)}"></label>
@@ -4384,6 +4403,8 @@ function mirrorVal(it, path){
 }
 const ITEMS_BLOCK = document.getElementById("itemsBlock");
 function wireSteps(){ try{ mnCheckWarn(); }catch(e){} document.querySelectorAll("#steps [data-tprint]").forEach(b=>b.onclick=()=>openPrint(b.dataset.tprint)); try{ rentalWire(); }catch(e){} try{ tonerWire(); }catch(e){}
+  { const ic = document.querySelector('#steps .step[data-k="indent"] [data-f="done"]'); if(ic) ic.addEventListener("change", ()=>{ if(ic.checked) setTimeout(indentAsk, 50); }); }
+  document.querySelectorAll("#steps [data-vinf]").forEach(b=>b.onclick=()=>{ (draftExtra.indent ||= {}).vendorInformed = true; refreshSteps(); });
   document.querySelectorAll('#steps [data-f="partial"]').forEach(c=>c.onchange=()=>{
     if(!c.checked){
       const el = c.closest(".step"), m = /^(do|inv)(\d*)$/.exec(el ? el.dataset.k : ""), n = m ? (+m[2] || 1) : 0;
@@ -4506,6 +4527,7 @@ function wireSteps(){ try{ mnCheckWarn(); }catch(e){} document.querySelectorAll(
         else if(STEP_DOC[k] && /\.(pdf|docx|jpe?g|png|webp)$/i.test(file.name)) stepDocs.push(file);
       }catch(e){ toast(e && e.code==="too_big" ? `${file.name} melebihi 10 MB. Gunakan fail yang lebih kecil.` : `Tidak dapat memuat naik ${file.name}. Gunakan PDF, Word, Excel, JPG atau PNG.`); }
     }
+    if(k === "indent" && files.length) setTimeout(indentAsk, 800);
     if(letters.length){ await fillFromLetters(letters); return; }
     if(stepDocs.length){ await fillStepFromDocs(k, stepDocs); return; }
     refreshSteps(); toast("Fail dilampirkan. Simpan pembelian untuk menyimpannya.");
