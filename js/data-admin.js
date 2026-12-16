@@ -602,8 +602,7 @@ async function acCsv(){
 
 /* ---------- Comments and tasks on each purchase ---------- */
 function assignees(){
-  const list = members.filter(m=>m.role !== "viewer").map(m=>({id: m.id, name: m.name || m.id})), owner = String(cfg("ownerEmail", "")).toLowerCase();
-  if(owner && !list.some(x=>x.id === owner)) list.push({id: owner, name: lt("Pemilik sistem", "System owner")});
+  const list = members.filter(m=>m.role !== "viewer" && String(m.id || "").toLowerCase() !== String(cfg("ownerEmail", "")).toLowerCase() && !/it\s*support|pemilik\s*sistem|system\s*owner/i.test(m.name || "")).map(m=>({id: m.id, name: m.name || m.id}));   // shared "IT SUPPORT" mailbox and the "System owner" entry are not people to assign tasks to
   return list.sort((a, b)=>a.name.localeCompare(b.name));
 }
 function collabChips(it){
