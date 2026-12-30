@@ -740,7 +740,18 @@ function openBudgetReport(o){
   try{ audit("Opened budget report", pvName, ""); }catch(e){}
 }
 (function(){
+  /* the creator filter builds itself if an older index.html is still cached, so the report dialog can never break */
+  const ensureBy = ()=>{
+    if(!$("#brBy")){
+      const w = document.createElement("label"); w.className = "br-f"; w.id = "brByWrap";
+      w.innerHTML = `<span>Pembuat</span><select id="brBy"></select>`;
+      const h = $("#brHead"), host = h && h.closest ? h.closest("label") : null;
+      if(host && host.parentNode) host.parentNode.insertBefore(w, host.nextSibling); else if($("#brDetail")) $("#brDetail").closest("label").before(w);
+    }
+    return $("#brBy");
+  };
   const fill = ()=>{
+    ensureBy();
     const ys = yearsList(), y = $("#brYear").value || (ys.includes(bYear) ? bYear : (ys.includes(curYear()) ? curYear() : ys[ys.length - 1])), c = $("#brCat").value || "Sekolah";
     $("#brYear").innerHTML = ys.map(v=>`<option value="${esc(v)}" ${v === y ? "selected" : ""}>${esc(v)}</option>`).join("");
     $("#brCat").innerHTML = CATS.map(v=>`<option value="${esc(v)}" ${v === c ? "selected" : ""}>${esc(CAT_LABEL[v])}</option>`).join("");
@@ -752,10 +763,10 @@ function openBudgetReport(o){
       $("#brBy").innerHTML = `<option value="">Semua pembuat</option>` + names.map(n=>`<option value="${esc(n)}">${esc(n)} (${cnt[n]})</option>`).join("") + (names.length && none ? `<option value="_none">Tiada pembuat (${none})</option>` : "");
       $("#brBy").value = [...$("#brBy").options].some(o=>o.value === keep) ? keep : ""; $("#brByWrap").style.display = names.length ? "" : "none"; }
   };
-  $("#navRep").onclick = ()=>{ const c = $("#fCat").value; $("#brYear").value = ""; $("#brBy").value = ""; $("#brCat").value = CATS.includes(c) ? c : "Sekolah"; fill(); $("#brDlg").showModal(); };
+  $("#navRep").onclick = ()=>{ const c = $("#fCat").value; $("#brYear").value = ""; ensureBy().value = ""; $("#brCat").value = CATS.includes(c) ? c : "Sekolah"; fill(); $("#brDlg").showModal(); };
   $("#brYear").onchange = ()=>fill(); $("#brCat").onchange = ()=>fill();
   $("#brClose").onclick = ()=>$("#brDlg").close();
-  $("#brGo").onclick = ()=>{ const o = {y: $("#brYear").value, c: $("#brCat").value, head: $("#brHead").value, by: $("#brBy").value, detail: $("#brDetail").checked}; $("#brDlg").close(); openBudgetReport(o); };
+  $("#brGo").onclick = ()=>{ const o = {y: $("#brYear").value, c: $("#brCat").value, head: $("#brHead").value, by: ($("#brBy") || {}).value || "", detail: $("#brDetail").checked}; $("#brDlg").close(); openBudgetReport(o); };
   const fromLink = e=>{ const r = e.target.closest ? e.target.closest("[data-rep]") : null; if(!r) return false; e.stopPropagation(); e.preventDefault(); const [y, c, h] = r.dataset.rep.split("|"); openBudgetReport({y, c, head: h, detail: true}); return true; };
   document.addEventListener("click", e=>{ fromLink(e); }, true);
   document.addEventListener("keydown", e=>{ if((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-rep]")) fromLink(e); }, true);
