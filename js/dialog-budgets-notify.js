@@ -3,7 +3,7 @@ function openDlg(id, stepK, preset){
   editingId = id;
   const it = id ? items.find(x=>x.id===id) : {stages:{}, lines:[{}], ...(preset || {})};
   fillDialog(it);
-  $("#dlgTitle").textContent = id ? (canEdit ? "Sunting pembelian" : "Butiran pembelian") : "Pembelian baharu";
+  $("#dlgTitle").textContent = id ? (canEdit ? "Sunting pembelian" : "Butiran pembelian") + ((items.find(x=>x.id === id) || {}).pid ? " · " + items.find(x=>x.id === id).pid : "") : "Pembelian baharu";
   $("#fs").disabled = !canEdit;
   $("#btnAddItem").hidden = !canEdit;
   $("#btnSave").hidden = !canEdit;
@@ -44,6 +44,30 @@ function cleanBudgets(b){
     CATS.forEach(c=>{ out[y][c] = (Array.isArray(b[y][c]) ? b[y][c] : []).map(r=>({t: String(r && r.t != null ? r.t : "").trim().slice(0, 200), amt: Number(r && r.amt) || 0})).filter(r=>r.t); });
   });
   return out;
+}
+/* unique purchase ID: PEMBELIAN-01-2026, numbering restarts at 01 every new year */
+const PID_RX = /^PEMBELIAN-(\d+)-(\d{4})$/;
+function pidFmt(n, y){ return `PEMBELIAN-${String(n).padStart(2, "0")}-${y}`; }
+function pidNext(year, pool){
+  let m = 0; (pool || items).forEach(x=>{ const r = PID_RX.exec((x && x.pid) || ""); if(r && +r[2] === year && +r[1] > m) m = +r[1]; });
+  return pidFmt(m + 1, year);
+}
+function pidYear(it){
+  const y = it && it.created ? new Date(it.created).getFullYear() : 0;
+  if(y > 2000) return y;
+  const d = it && it.stages && it.stages.s601 && it.stages.s601.date; return d && /^\d{4}/.test(d) ? +d.slice(0, 4) : new Date().getFullYear();
+}
+let pidTried = false;
+/* old purchases get their ID once, oldest first, so the numbers follow the order they were made */
+async function pidBackfill(){
+  if(pidTried || !isAdmin || !col || !db) return;
+  const need = items.filter(x=>!x.pid).sort((a, b)=>(a.created || 0) - (b.created || 0)); if(!need.length) return;
+  pidTried = true;
+  try{
+    const pool = items.filter(x=>x.pid).slice(), upd = [];
+    need.forEach(it=>{ const pid = pidNext(pidYear(it), pool); pool.push({pid}); upd.push([it.id, pid]); });
+    for(let i = 0; i < upd.length; i += 400){ const b = db.batch(); upd.slice(i, i + 400).forEach(([id, pid])=>b.update(col.doc(id), {pid})); await b.commit(); }
+  }catch(e){}
 }
 function cleanItem(it){ if(it && it.budgetYear != null && !/^\d{4}$/.test(String(it.budgetYear))) delete it.budgetYear; return it; }
 function cleanImported(it){ cleanItem(it); if(it && it.id != null && !/^[\w.-]{1,64}$/.test(String(it.id))) delete it.id; return it; }
@@ -336,7 +360,7 @@ async function save(opts){
   let createdBy = old?.createdBy || "", createdByEmail = old?.createdByEmail || "";
   if(!old){ createdBy = matchCreator(personName(me)); createdByEmail = (me && (me.email || me.id)) || ""; }
   { const f2 = $("#frm"); if(isAdmin && f2.createdByName && !$("#byRow").hidden){ const v = f2.createdByName.value.trim(); if(v !== createdBy){ createdBy = v; createdByEmail = ""; } } }
-  const rec = {...d, id, updated:Date.now(), created: old?.created || Date.now(), ...(old?.approval601 ? {approval601: old.approval601} : {}), ...(sp.sa ? {sa: sp.sa} : {}), ...(createdBy ? {createdBy, createdByEmail} : {})};
+  const rec = {...d, id, updated:Date.now(), created: old?.created || Date.now(), pid: old?.pid || pidNext(new Date().getFullYear()), ...(old?.approval601 ? {approval601: old.approval601} : {}), ...(sp.sa ? {sa: sp.sa} : {}), ...(createdBy ? {createdBy, createdByEmail} : {})};
   try{
     if(col){ await col.doc(id).set(rec); }
     else { const i=items.findIndex(x=>x.id===id); if(i>=0) items[i]=rec; else items.push(rec); persistLocal(); render(); }

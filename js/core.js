@@ -320,7 +320,7 @@ function trackHTML(it){
 }
 
 function haystack(it){
-  const parts=[it.fileNo,it.title,it.createdBy,it.supplier,it.supplierCert,it.requester,it.division,it.forWho,it.budgetHead,it.notes,CAT_LABEL[it.category],METHOD_LABEL[it.method]];
+  const parts=[it.pid,it.fileNo,it.title,it.createdBy,it.supplier,it.supplierCert,it.requester,it.division,it.forWho,it.budgetHead,it.notes,CAT_LABEL[it.category],METHOD_LABEL[it.method]];
   if(needsMinit(it)) MINIT.forEach(m=>{ const st=it.stages?.[m.k]||{}; parts.push(m.code, st.ref, st.to, st.by, st.result, st.note); });
   (it.lines||[]).forEach(l=>parts.push(l.desc,l.use,l.serials));
   STAGES.forEach(s=>{ const st=it.stages?.[s.k]||{}; s.fields.forEach(f=>{ if(f.type!=="checks") parts.push(st[f.k]); }); parts.push(st.note); });
@@ -494,7 +494,7 @@ function render(){
     let wait = "";
     if(!fin && ci<0){ const from=lastDate(it,cur); if(from){ const d=daysBetween(from,today()); if(d>=0) wait = d >= 7 ? `, menunggu ${d} hari atau ${Math.max(1, Math.round(d / 7))} minggu` : `, menunggu ${d} hari`; } }
     const amt = bestAmount(it), co = supplierVal(it);
-    const kv = [["Jumlah harga", amt?money(amt):""], ["Syarikat", co], ["PO", it.stages?.indent?.ref], ["Delivery Order", it.stages?.do?.ref], ["Invois", it.stages?.inv?.ref], ["Dibuat oleh", it.createdBy]].concat(it.method === "Sewaan" ? rentalCardLines(it) : []).concat(it.method === "TonerOrder" && it.tenderTitle ? [["Tender", it.tenderTitle]] : []).concat(isHolderM(it) ? [["Pesanan", String(items.filter(x=>x.tenderId===it.id).length)]] : []).filter(x=>x[1]);
+    const kv = [["ID", it.pid], ["Jumlah harga", amt?money(amt):""], ["Syarikat", co], ["PO", it.stages?.indent?.ref], ["Delivery Order", it.stages?.do?.ref], ["Invois", it.stages?.inv?.ref], ["Dibuat oleh", it.createdBy]].concat(it.method === "Sewaan" ? rentalCardLines(it) : []).concat(it.method === "TonerOrder" && it.tenderTitle ? [["Tender", it.tenderTitle]] : []).concat(isHolderM(it) ? [["Pesanan", String(items.filter(x=>x.tenderId===it.id).length)]] : []).filter(x=>x[1]);
     const meta = kv.map(([l,v])=>`<span class="kvl"><b>${l}</b>: ${esc(v)}</span>`).join("");
     const refs = "";
     const tb = BOXES.filter(B=>!B.optional), hold = isHolderM(it), doneN = hold ? tb.filter(B=>it.stages?.[B.k]?.done).length : STAGES.filter(s=>it.stages?.[s.k]?.done).length, pct = Math.round(doneN/(hold ? tb.length : STAGES.length)*100);

@@ -478,8 +478,9 @@ u .fld,.pv-pages u .fld{text-decoration:inherit}
 @media print{ .pv-pages .a4{zoom:1!important} }
 .a4.rep{font:10.5pt/1.45 "Times New Roman",Times,serif;padding:14mm 16mm 18mm;position:relative}
 .rep-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:10px}
-.rep-head img{width:52px;height:auto}
-.rep-head p{margin:0;font-weight:700;font-size:10.5pt;letter-spacing:.03em}
+.rep-head img{width:52px;height:auto;flex:none}
+.rep-head p{margin:0;font-weight:700;font-size:10.5pt;letter-spacing:.03em;white-space:nowrap}
+.rep-head>div:not(.br-meta){min-width:0;flex:none}
 .rep-head h2{margin:2px 0 0;font-size:15pt;letter-spacing:.04em;color:#000}
 .a4.rep h3{font-size:11.5pt;margin:12px 0 6px;color:#000}
 .rep-kv{width:100%;border-collapse:collapse}
@@ -1748,3 +1749,7 @@ body[data-view="wa"] #waView{display:block}
 .wa-prev{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px dashed var(--line);font-size:14px;line-height:1.55;word-break:break-word;color:var(--ink)}
 .wa-prev:empty{display:none}
 .wa-prev a{color:#128C7E;font-weight:700;text-decoration:underline}
+
+.br-pid{font-size:8pt;color:#555;letter-spacing:.02em;margin-top:1px}
+.br-span{font-size:8.5pt;line-height:1.35}
+.tag.pid{font-variant-numeric:tabular-nums}
