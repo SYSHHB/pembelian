@@ -655,13 +655,21 @@ try{ Object.assign(AUDIT_MS, {"Supplier added manually":"Menambah pembekal secar
 /* ---------- Budget report (print / PDF) ---------- */
 FORMS.budget = {title:"Laporan Anggaran", page:"A4 landscape", pdf:{format:"a4", orientation:"landscape"}};
 let brOpt = null;
+/* head: "all", one index, or a list of indexes (several expenditure heads can be chosen) */
+function brIdx(o, heads){
+  const h = o.head;
+  if(h === "all" || h == null) return heads.map((b, i)=>i);
+  const a = (Array.isArray(h) ? h : [h]).map(Number).filter(i=>Number.isInteger(i) && heads[i]);
+  return a.length ? a.sort((x, y)=>x - y) : heads.map((b, i)=>i);
+}
+const brAll = (o, heads)=>o.head === "all" || o.head == null || brIdx(o, heads).length === heads.length;
 function brData(o){
   const heads = headsFor(o.y, o.c), by = String(o.by || "").toLowerCase(), live = items.filter(it=>isLive(it) && yearOf(it) === o.y && catOf(it) === o.c && (!by || (by === "_none" ? !it.createdBy : String(it.createdBy || "").toLowerCase() === by)));
   const key = it=>(it.stages?.s601?.date || "") + "|" + String(it.created || 0).padStart(14, "0");
   const sort = a=>a.slice().sort((x, y)=>key(x) < key(y) ? -1 : key(x) > key(y) ? 1 : 0);
-  const sel = o.head === "all" ? heads.map(b=>b) : [heads[+o.head]].filter(Boolean);
+  const sel = brIdx(o, heads).map(i=>heads[i]), isAll = brAll(o, heads);
   const groups = sel.map(b=>{ const list = sort(live.filter(it=>it.budgetHead === b.t || headShare(it, b.t) > 0)); return {b, list, amt: Number(b.amt) || 0, used: list.reduce((a, it)=>a + headShare(it, b.t), 0)}; });
-  const other = o.head === "all" ? sort(live.filter(it=>!heads.some(b=>b.t === it.budgetHead))) : [];
+  const other = isAll ? sort(live.filter(it=>!heads.some(b=>b.t === it.budgetHead))) : [];
   return {groups, other, amt: groups.reduce((a, g)=>a + g.amt, 0), used: groups.reduce((a, g)=>a + g.used, 0), count: groups.reduce((a, g)=>a + g.list.length, 0)};
 }
 function brRow(it, n, detail, head){
@@ -679,7 +687,7 @@ function brRow(it, n, detail, head){
   return `<tr><td class="n">${n}</td><td>${s601.date ? dmy(s601.date) : ""}</td><td><b>${esc(it.title || "Tanpa tajuk")}</b>${list}</td><td>${who}</td><td>${esc(supplierVal(it))}</td><td>${esc(METHOD_LABEL[it.method] || it.method || "")}</td><td>${esc(st)}</td><td class="amt">${money(amount)}</td></tr>`;
 }
 function buildBudgetPages(o){
-  const D = brData(o), heads = headsFor(o.y, o.c), single = o.head !== "all", head = single ? heads[+o.head] : null;
+  const D = brData(o), heads = headsFor(o.y, o.c), idx = brIdx(o, heads), single = idx.length === 1 && !brAll(o, heads), head = single ? heads[idx[0]] : null;
   const rows = [];
   const grpRow = (title, amt, used, count)=>({kind: "grp", html: `<tr class="br-grp"><td colspan="8">${esc(title)}${amt != null ? ` &nbsp;|&nbsp; Anggaran ${money(amt)} &nbsp;|&nbsp; Perbelanjaan ${money(used)}${o.by ? "" : ` &nbsp;|&nbsp; Baki ${money(amt - used)}`}` : ""} &nbsp;|&nbsp; ${count} pembelian</td></tr>`});
   let n = 0;
@@ -697,7 +705,7 @@ function buildBudgetPages(o){
   }
   const grand = D.used + D.other.reduce((a, it)=>a + bestAmount(it), 0);
   rows.push({kind: "tot", html: `<tr class="br-tot"><td colspan="7" style="text-align:right">Jumlah perbelanjaan</td><td class="amt">${money(grand)}</td></tr>`});
-  const label = `Tahun ${o.y} · ${CAT_LABEL[o.c]}`, sub = (single ? head.t : "Semua tajuk perbelanjaan");
+  const label = `Tahun ${o.y} · ${CAT_LABEL[o.c]}`, sub = single ? head.t : brAll(o, heads) ? "Semua tajuk perbelanjaan" : idx.map(i=>heads[i].t).join(" · ");
   const left = D.amt - D.used, pct = D.amt ? Math.round(D.used / D.amt * 1000) / 10 : 0;
   const by = (typeof me !== "undefined" && me && me.name) || "";
   const stamp = dmy(today()) + " " + String(new Date().getHours()).padStart(2, "0") + ":" + String(new Date().getMinutes()).padStart(2, "0");
@@ -726,7 +734,7 @@ function buildBudgetPages(o){
 }
 function openBudgetReport(o){
   brOpt = Object.assign({detail: true}, o);
-  const heads = headsFor(o.y, o.c), hn = o.head === "all" ? "Semua tajuk" : ((heads[+o.head] || {}).t || "");
+  const heads = headsFor(o.y, o.c), hn = brAll(o, heads) ? "Semua tajuk" : brIdx(o, heads).map(i=>heads[i].t).join(", ").slice(0, 90);
   pvVO = false; pvForm = "budget"; pvEdit = false; pvDraft = null;
   pvName = `Laporan Anggaran ${o.y} ${CAT_LABEL[o.c]} - ${hn}${o.by ? " - " + (o.by === "_none" ? "Tiada pembuat" : o.by) : ""}`.replace(/[\\/:*?"<>|]/g, "-").trim();
   $("#pvTitle").textContent = "Laporan Anggaran";
@@ -750,13 +758,31 @@ function openBudgetReport(o){
     }
     return $("#brBy");
   };
+  /* expenditure heads: tick one, two or three heads (or all) instead of a single-choice list */
+  const ensureHead = ()=>{
+    const h = $("#brHead");
+    if(h && h.tagName === "SELECT"){
+      const lab = h.closest("label"), box = document.createElement("div"); box.className = "br-f"; box.innerHTML = `<span>Tajuk Perbelanjaan</span><div id="brHead" class="br-multi"></div>`;
+      lab.replaceWith(box);
+    }
+    if(!document.getElementById("brMultiCss")){ const st = document.createElement("style"); st.id = "brMultiCss";
+      st.textContent = `.br-multi{border:1px solid var(--line,#d0d5dd);border-radius:10px;max-height:210px;overflow:auto;padding:4px;background:var(--card,#fff)}.br-opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;font-weight:400}.br-opt:hover{background:rgba(0,0,0,.05)}.br-opt input{margin-top:3px;flex:none}.br-optall{font-weight:700}`; document.head.appendChild(st); }
+    const m = $("#brHead"); if(m && !m.dataset.on){ m.dataset.on = "1";
+      m.addEventListener("change", e=>{
+        const all = m.querySelector('input[value="all"]'), ones = [...m.querySelectorAll('input:not([value="all"])')];
+        if(e.target === all){ if(all.checked) ones.forEach(x=>x.checked = false); else all.checked = true; }
+        else { all.checked = !ones.some(x=>x.checked); }
+      }); }
+  };
+  const headVal = ()=>{ const m = $("#brHead"); if(!m) return "all"; const ones = [...m.querySelectorAll('input:not([value="all"]):checked')].map(x=>x.value); return ones.length ? ones : "all"; };
   const fill = ()=>{
     ensureBy();
     const ys = yearsList(), y = $("#brYear").value || (ys.includes(bYear) ? bYear : (ys.includes(curYear()) ? curYear() : ys[ys.length - 1])), c = $("#brCat").value || "Sekolah";
     $("#brYear").innerHTML = ys.map(v=>`<option value="${esc(v)}" ${v === y ? "selected" : ""}>${esc(v)}</option>`).join("");
     $("#brCat").innerHTML = CATS.map(v=>`<option value="${esc(v)}" ${v === c ? "selected" : ""}>${esc(CAT_LABEL[v])}</option>`).join("");
     const heads = headsFor($("#brYear").value, $("#brCat").value);
-    $("#brHead").innerHTML = `<option value="all">Semua tajuk</option>` + heads.map((b, i)=>`<option value="${i}">${esc(b.t)}</option>`).join("");
+    ensureHead();
+    $("#brHead").innerHTML = `<label class="br-opt br-optall"><input type="checkbox" value="all" checked><span>Semua tajuk</span></label>` + heads.map((b, i)=>`<label class="br-opt"><input type="checkbox" value="${i}"><span>${esc(b.t)}</span></label>`).join("");
     { const keep = $("#brBy").value, yy = $("#brYear").value, cc = $("#brCat").value, cnt = {}; let none = 0;
       items.filter(it=>isLive(it) && yearOf(it) === yy && catOf(it) === cc).forEach(it=>{ if(it.createdBy) cnt[it.createdBy] = (cnt[it.createdBy] || 0) + 1; else none++; });
       const names = Object.keys(cnt).sort((a, b)=>a.localeCompare(b));
@@ -766,7 +792,7 @@ function openBudgetReport(o){
   $("#navRep").onclick = ()=>{ const c = $("#fCat").value; $("#brYear").value = ""; ensureBy().value = ""; $("#brCat").value = CATS.includes(c) ? c : "Sekolah"; fill(); $("#brDlg").showModal(); };
   $("#brYear").onchange = ()=>fill(); $("#brCat").onchange = ()=>fill();
   $("#brClose").onclick = ()=>$("#brDlg").close();
-  $("#brGo").onclick = ()=>{ const o = {y: $("#brYear").value, c: $("#brCat").value, head: $("#brHead").value, by: ($("#brBy") || {}).value || "", detail: $("#brDetail").checked}; $("#brDlg").close(); openBudgetReport(o); };
+  $("#brGo").onclick = ()=>{ const o = {y: $("#brYear").value, c: $("#brCat").value, head: headVal(), by: ($("#brBy") || {}).value || "", detail: $("#brDetail").checked}; $("#brDlg").close(); openBudgetReport(o); };
   const fromLink = e=>{ const r = e.target.closest ? e.target.closest("[data-rep]") : null; if(!r) return false; e.stopPropagation(); e.preventDefault(); const [y, c, h] = r.dataset.rep.split("|"); openBudgetReport({y, c, head: h, detail: true}); return true; };
   document.addEventListener("click", e=>{ fromLink(e); }, true);
   document.addEventListener("keydown", e=>{ if((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-rep]")) fromLink(e); }, true);
