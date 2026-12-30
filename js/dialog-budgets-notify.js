@@ -45,40 +45,44 @@ function cleanBudgets(b){
   });
   return out;
 }
-/* unique purchase ID: PEMBELIAN-01-2026, numbering restarts at 01 every new year */
+/* unique purchase ID: PEMBELIAN-01-2026. Numbered by the 601 date within each year (earliest 601 = 01),
+   and the numbering starts again at 01 in a new year. pidV:2 marks an ID that is saved and final. */
 const PID_RX = /^PEMBELIAN-(\d+)-(\d{4})$/;
 function pidFmt(n, y){ return `PEMBELIAN-${String(n).padStart(2, "0")}-${y}`; }
+function pidFinal(x){ return !!(x && x.pid && x.pidV >= 2); }
+function pidDate(it){
+  const d = it && it.stages && it.stages.s601 && it.stages.s601.date;
+  return d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : new Date((it && it.created) || Date.now()).toISOString().slice(0, 10);
+}
+function pidYear(it){ return +pidDate(it).slice(0, 4); }
 function pidNext(year, pool){
   let m = 0; (pool || items).forEach(x=>{ const r = PID_RX.exec((x && x.pid) || ""); if(r && +r[2] === year && +r[1] > m) m = +r[1]; });
   return pidFmt(m + 1, year);
 }
-function pidYear(it){
-  const y = it && it.created ? new Date(it.created).getFullYear() : 0;
-  if(y > 2000) return y;
-  const d = it && it.stages && it.stages.s601 && it.stages.s601.date; return d && /^\d{4}/.test(d) ? +d.slice(0, 4) : new Date().getFullYear();
+/* every purchase always shows an ID: the saved one, or the one it will get (by 601 date, oldest first) */
+let _pm = {items: null, m: {}};
+function pidMap(){
+  if(_pm.items === items && _pm.n === items.length) return _pm.m;
+  const m = {}, used = {};
+  items.filter(pidFinal).forEach(x=>{ const r = PID_RX.exec(x.pid); if(r){ (used[r[2]] = used[r[2]] || new Set()).add(+r[1]); } });
+  const next = {};
+  items.filter(x=>!pidFinal(x)).sort((a, b)=>pidDate(a) < pidDate(b) ? -1 : pidDate(a) > pidDate(b) ? 1 : (a.created || 0) - (b.created || 0)).forEach(x=>{
+    const y = pidYear(x), u = used[y] = used[y] || new Set(); let n = next[y] || 1; while(u.has(n)) n++; next[y] = n + 1; u.add(n); m[x.id] = pidFmt(n, y);
+  });
+  _pm = {items, n: items.length, m}; return m;
 }
-/* every purchase always shows an ID: saved one if it has it, otherwise the number it will get (oldest first) */
-let _pm = {k: null, m: {}};
-function pidOf(it){
-  if(!it) return ""; if(it.pid) return it.pid;
-  const k = items.length + ":" + items.filter(x=>x.pid).length;
-  if(_pm.items !== items || _pm.k !== k){
-    const m = {}, pool = items.filter(x=>x.pid).slice();
-    items.filter(x=>!x.pid).sort((a, b)=>(a.created || 0) - (b.created || 0)).forEach(x=>{ const p = pidNext(pidYear(x), pool); pool.push({pid: p}); m[x.id] = p; });
-    _pm = {items, k, m};
-  }
-  return _pm.m[it.id] || "";
-}
+function pidOf(it){ if(!it) return ""; return pidFinal(it) ? it.pid : (pidMap()[it.id] || it.pid || ""); }
 let pidTried = false;
 setInterval(()=>{ try{ pidBackfill(); }catch(e){} }, 4000);
-/* old purchases get their ID once, oldest first, so the numbers follow the order they were made */
+/* one-time: old purchases get their final ID, in 601 date order, so the saved numbers match what is shown */
 async function pidBackfill(){
   if(pidTried || !isAdmin || !col || !db) return;
-  const need = items.filter(x=>!x.pid).sort((a, b)=>(a.created || 0) - (b.created || 0)); if(!need.length) return;
+  _pm.items = null;
+  const need = items.filter(x=>!pidFinal(x)); if(!need.length) return;
   pidTried = true;
   try{
     const upd = need.map(it=>[it.id, pidOf(it)]).filter(u=>u[1]);
-    for(let i = 0; i < upd.length; i += 400){ const b = db.batch(); upd.slice(i, i + 400).forEach(([id, pid])=>b.update(col.doc(id), {pid})); await b.commit(); }
+    for(let i = 0; i < upd.length; i += 400){ const b = db.batch(); upd.slice(i, i + 400).forEach(([id, pid])=>b.update(col.doc(id), {pid, pidV: 2})); await b.commit(); }
   }catch(e){}
 }
 function cleanItem(it){ if(it && it.budgetYear != null && !/^\d{4}$/.test(String(it.budgetYear))) delete it.budgetYear; return it; }
@@ -372,7 +376,7 @@ async function save(opts){
   let createdBy = old?.createdBy || "", createdByEmail = old?.createdByEmail || "";
   if(!old){ createdBy = matchCreator(personName(me)); createdByEmail = (me && (me.email || me.id)) || ""; }
   { const f2 = $("#frm"); if(isAdmin && f2.createdByName && !$("#byRow").hidden){ const v = f2.createdByName.value.trim(); if(v !== createdBy){ createdBy = v; createdByEmail = ""; } } }
-  const rec = {...d, id, updated:Date.now(), created: old?.created || Date.now(), pid: old ? (old.pid || pidOf(old)) : pidNext(new Date().getFullYear(), items.map(x=>({pid: pidOf(x)}))), ...(old?.approval601 ? {approval601: old.approval601} : {}), ...(sp.sa ? {sa: sp.sa} : {}), ...(createdBy ? {createdBy, createdByEmail} : {})};
+  const rec = {...d, id, updated:Date.now(), created: old?.created || Date.now(), pid: old ? pidOf(old) : pidNext(pidYear(d), items.map(x=>({pid: pidOf(x)}))), pidV: 2, ...(old?.approval601 ? {approval601: old.approval601} : {}), ...(sp.sa ? {sa: sp.sa} : {}), ...(createdBy ? {createdBy, createdByEmail} : {})};
   try{
     if(col){ await col.doc(id).set(rec); }
     else { const i=items.findIndex(x=>x.id===id); if(i>=0) items[i]=rec; else items.push(rec); persistLocal(); render(); }

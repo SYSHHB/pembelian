@@ -1012,3 +1012,10 @@ function mnSaveWarn(rec){
 }
 $("#steps").addEventListener("input", e=>{ if(e.target.matches && e.target.matches(MN_WARN_SEL)) mnCheckWarn(); });
 { const r0 = render; render = function(){ const x = r0.apply(this, arguments); try{ renderMinit(); }catch(e){} return x; }; }
+
+/* sort list: ID sorting is added here too, so it appears even if an older index.html is still being served */
+(function(){
+  const s = document.getElementById("sort"); if(!s) return;
+  const f = s.querySelector('option[value="file"]'); if(f) f.textContent = "Susun: ID terbaru";
+  if(!s.querySelector('option[value="idold"]')){ const o = document.createElement("option"); o.value = "idold"; o.textContent = "Susun: ID terawal"; if(f) f.after(o); else s.prepend(o); }
+})();

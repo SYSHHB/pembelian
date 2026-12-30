@@ -437,7 +437,7 @@ function renderDash(){
   const mx = Math.max(1, ...counts);
   $("#dashChart").innerHTML = `<h3>Pembelian baharu, 14 hari terakhir</h3><div class="bars">${days.map((d, i)=>`<div class="bar ${i === 13 ? "t" : ""}"><em>${counts[i] || ""}</em><i style="height:${Math.round(counts[i] / mx * 100)}%"></i><small>${+d.slice(8)}</small></div>`).join("")}</div>`;
 }
-function render(){
+function render(){ try{ _pm.items = null; }catch(e){}
   { const nc = $("#navCount"); if(nc) nc.textContent = items.length; }
   renderOverview();
   renderNotes(); renderApprBanner(); renderStats();
