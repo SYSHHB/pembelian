@@ -319,6 +319,8 @@ function trackHTML(it){
   }).join("") + `</div>`;
 }
 
+/* ID sort key: year first, then the running number (PEMBELIAN-12-2026 > PEMBELIAN-02-2026 > PEMBELIAN-30-2025) */
+function pidKey(it){ const r = /^PEMBELIAN-(\d+)-(\d{4})$/.exec(pidOf(it) || ""); return r ? +r[2] * 100000 + +r[1] : 0; }
 function haystack(it){
   const parts=[pidOf(it),it.fileNo,it.title,it.createdBy,it.supplier,it.supplierCert,it.requester,it.division,it.forWho,it.budgetHead,it.notes,CAT_LABEL[it.category],METHOD_LABEL[it.method]];
   if(needsMinit(it)) MINIT.forEach(m=>{ const st=it.stages?.[m.k]||{}; parts.push(m.code, st.ref, st.to, st.by, st.result, st.note); });
@@ -447,9 +449,10 @@ function render(){
     sort==="new" ? (b.updated||0)-(a.updated||0) :
     sort==="wait" ? waitDays(b)-waitDays(a) :
     sort==="value" ? bestAmount(b)-bestAmount(a) :
+    sort==="idold" ? pidKey(a)-pidKey(b) :
     sort==="mnew" ? monthKey(b,true)-monthKey(a,true) || (Number(b.fileNo)||0)-(Number(a.fileNo)||0) :
     sort==="mold" ? monthKey(a,false)-monthKey(b,false) || (Number(a.fileNo)||0)-(Number(b.fileNo)||0) :
-    (isOngoing(b)?1:0)-(isOngoing(a)?1:0) || (Number(b.fileNo)||0)-(Number(a.fileNo)||0) || (b.updated||0)-(a.updated||0));
+    pidKey(b)-pidKey(a) || (b.updated||0)-(a.updated||0));
   list = filter==="notappr" ? list.filter(saRejected) : list.filter(it=>!saRejected(it));   // not-approved purchases only appear in their own tab
   if(filter==="active") list = list.filter(it=>isLive(it) && stageIndex(it)<STAGES.length);
   else if(filter==="done") list = list.filter(it=>isLive(it) && stageIndex(it)===STAGES.length);
