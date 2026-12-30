@@ -687,7 +687,7 @@ function brRow(it, n, detail, head){
   const d1 = s601.date, d2 = it.stages?.indent?.date;
   const span = d1 ? (d2 ? `${dmy(d1)}<br>&rarr; ${dmy(d2)}<br><b>${daysBetween(d1, d2)} hari</b>` : `${dmy(d1)}<br>&rarr; <i>belum ada Indent</i><br><b>${daysBetween(d1, today())} hari</b> <i>(sehingga hari ini)</i>`) : "";
   const amount = head ? headShare(it, head) : bestAmount(it);
-  return `<tr><td class="n">${n}</td><td>${s601.date ? dmy(s601.date) : ""}</td><td><b>${esc(it.title || "Tanpa tajuk")}</b>${it.pid ? `<div class="br-pid">${esc(it.pid)}</div>` : ""}${list}</td><td>${who}</td><td>${esc(supplierVal(it))}</td><td>${esc(METHOD_LABEL[it.method] || it.method || "")}</td><td>${esc(st)}</td><td class="br-span">${span}</td><td class="amt">${money(amount)}</td></tr>`;
+  return `<tr><td class="n">${n}</td><td>${s601.date ? dmy(s601.date) : ""}</td><td><b>${esc(it.title || "Tanpa tajuk")}</b>${pidOf(it) ? `<div class="br-pid">${esc(pidOf(it))}</div>` : ""}${list}</td><td>${who}</td><td>${esc(supplierVal(it))}</td><td>${esc(METHOD_LABEL[it.method] || it.method || "")}</td><td>${esc(st)}</td><td class="br-span">${span}</td><td class="amt">${money(amount)}</td></tr>`;
 }
 function buildBudgetPages(o){
   const D = brData(o), heads = headsFor(o.y, o.c), idx = brIdx(o, heads), single = idx.length === 1 && !brAll(o, heads), head = single ? heads[idx[0]] : null;

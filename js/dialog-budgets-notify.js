@@ -3,7 +3,7 @@ function openDlg(id, stepK, preset){
   editingId = id;
   const it = id ? items.find(x=>x.id===id) : {stages:{}, lines:[{}], ...(preset || {})};
   fillDialog(it);
-  $("#dlgTitle").textContent = id ? (canEdit ? "Sunting pembelian" : "Butiran pembelian") + ((items.find(x=>x.id === id) || {}).pid ? " · " + items.find(x=>x.id === id).pid : "") : "Pembelian baharu";
+  $("#dlgTitle").textContent = id ? (canEdit ? "Sunting pembelian" : "Butiran pembelian") + (pidOf(items.find(x=>x.id === id)) ? " · " + pidOf(items.find(x=>x.id === id)) : "") : "Pembelian baharu";
   $("#fs").disabled = !canEdit;
   $("#btnAddItem").hidden = !canEdit;
   $("#btnSave").hidden = !canEdit;
@@ -57,15 +57,27 @@ function pidYear(it){
   if(y > 2000) return y;
   const d = it && it.stages && it.stages.s601 && it.stages.s601.date; return d && /^\d{4}/.test(d) ? +d.slice(0, 4) : new Date().getFullYear();
 }
+/* every purchase always shows an ID: saved one if it has it, otherwise the number it will get (oldest first) */
+let _pm = {k: null, m: {}};
+function pidOf(it){
+  if(!it) return ""; if(it.pid) return it.pid;
+  const k = items.length + ":" + items.filter(x=>x.pid).length;
+  if(_pm.items !== items || _pm.k !== k){
+    const m = {}, pool = items.filter(x=>x.pid).slice();
+    items.filter(x=>!x.pid).sort((a, b)=>(a.created || 0) - (b.created || 0)).forEach(x=>{ const p = pidNext(pidYear(x), pool); pool.push({pid: p}); m[x.id] = p; });
+    _pm = {items, k, m};
+  }
+  return _pm.m[it.id] || "";
+}
 let pidTried = false;
+setInterval(()=>{ try{ pidBackfill(); }catch(e){} }, 4000);
 /* old purchases get their ID once, oldest first, so the numbers follow the order they were made */
 async function pidBackfill(){
   if(pidTried || !isAdmin || !col || !db) return;
   const need = items.filter(x=>!x.pid).sort((a, b)=>(a.created || 0) - (b.created || 0)); if(!need.length) return;
   pidTried = true;
   try{
-    const pool = items.filter(x=>x.pid).slice(), upd = [];
-    need.forEach(it=>{ const pid = pidNext(pidYear(it), pool); pool.push({pid}); upd.push([it.id, pid]); });
+    const upd = need.map(it=>[it.id, pidOf(it)]).filter(u=>u[1]);
     for(let i = 0; i < upd.length; i += 400){ const b = db.batch(); upd.slice(i, i + 400).forEach(([id, pid])=>b.update(col.doc(id), {pid})); await b.commit(); }
   }catch(e){}
 }
@@ -360,7 +372,7 @@ async function save(opts){
   let createdBy = old?.createdBy || "", createdByEmail = old?.createdByEmail || "";
   if(!old){ createdBy = matchCreator(personName(me)); createdByEmail = (me && (me.email || me.id)) || ""; }
   { const f2 = $("#frm"); if(isAdmin && f2.createdByName && !$("#byRow").hidden){ const v = f2.createdByName.value.trim(); if(v !== createdBy){ createdBy = v; createdByEmail = ""; } } }
-  const rec = {...d, id, updated:Date.now(), created: old?.created || Date.now(), pid: old?.pid || pidNext(new Date().getFullYear()), ...(old?.approval601 ? {approval601: old.approval601} : {}), ...(sp.sa ? {sa: sp.sa} : {}), ...(createdBy ? {createdBy, createdByEmail} : {})};
+  const rec = {...d, id, updated:Date.now(), created: old?.created || Date.now(), pid: old ? (old.pid || pidOf(old)) : pidNext(new Date().getFullYear(), items.map(x=>({pid: pidOf(x)}))), ...(old?.approval601 ? {approval601: old.approval601} : {}), ...(sp.sa ? {sa: sp.sa} : {}), ...(createdBy ? {createdBy, createdByEmail} : {})};
   try{
     if(col){ await col.doc(id).set(rec); }
     else { const i=items.findIndex(x=>x.id===id); if(i>=0) items[i]=rec; else items.push(rec); persistLocal(); render(); }
