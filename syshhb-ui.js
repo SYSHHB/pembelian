@@ -195,10 +195,10 @@
         var old = card.querySelector(".feat"); if (old) old.remove();
         var app = document.documentElement.getAttribute("data-app");
         var T = app === "ipad"
-          ? { ms: ["Pilih tarikh", "Pilih sesi", "Hantar borang"], en: ["Pick a date", "Pick a session", "Send the form"] }
+          ? { ms: ["Mohon peminjaman", "Jejaki permohonan", "Panduan penggunaan"], en: ["Request a loan", "Track your request", "Usage guidelines"] }
           : { ms: ["Hantar aduan", "Jejaki status", "Terima makluman"], en: ["Report a problem", "Track progress", "Get updates"] };
         var IC = ['<path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>', '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', '<path d="M5 12l4.5 4.5L19 7"/>'];
-        if (app !== "ipad") IC = ['<path d="M12 5v14M5 12h14"/>', '<path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/>', '<path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/>'];
+        if (true) IC = app === "ipad" ? ['<path d="M12 5v14M5 12h14"/>', '<path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/>', '<path d="M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6"/>'] : ['<path d="M12 5v14M5 12h14"/>', '<path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/>', '<path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/>'];
         var f = document.createElement("div"); f.className = "ml-feat";
         for (var z = 0; z < 3; z++) f.insertAdjacentHTML("beforeend", '<div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + IC[z] + '</svg></i>' + T[L][z] + '</div>');
         card.appendChild(f);
@@ -225,6 +225,10 @@
       if (!bt) { bt = document.createElement("span"); bt.className = "bt"; br.appendChild(bt); }
       bt.innerHTML = "<b>SYSHHB IT</b><small>" + (app === "ipad" ? "iPad Leasing" : "Helpdesk") + "</small>";
     }
+    if (app === "ipad") {
+      var items = document.querySelectorAll("nav.nav>button>span:first-child:not(.u-ic)");
+      for (var i = 0; i < items.length; i++) items[i].className = "u-ic";
+    }
     var hd = document.querySelector(".pghd");
     if (hd && app === "ipad" && !hd.querySelector(".ph-clock")) {
       var c = document.createElement("div"); c.className = "ph-clock";
@@ -232,6 +236,36 @@
       hd.appendChild(c); tick();
     }
   }
+
+  /* ---- Sign-in safety net: clear a stale "interaction in progress" flag and offer a reset if loading hangs ---- */
+  (function () {
+    function keys(st) { var r = []; try { for (var i = 0; i < st.length; i++) r.push(st.key(i)); } catch (e) {} return r; }
+    function wipe(all) {
+      [window.localStorage, window.sessionStorage].forEach(function (st) {
+        keys(st).forEach(function (k) {
+          if (/interaction\.status/i.test(k) || (all && /^msal\.|\.request\.(params|origin)|msal\.\d/i.test(k))) { try { st.removeItem(k); } catch (e) {} }
+        });
+      });
+    }
+    var h = location.hash || "";
+    if (!/code=|state=|error=/.test(h)) wipe(false);
+    function visible(e) {
+      if (!e) return false;
+      var c = getComputedStyle(e);
+      return c.display !== "none" && c.visibility !== "hidden" && c.opacity !== "0";
+    }
+    setTimeout(function () {
+      var el = document.getElementById("splash");
+      var ld = document.getElementById("login");
+      var stuck = (el && visible(el) && (!ld || ld.classList.contains("loading"))) || (ld && ld.classList.contains("loading") && visible(ld));
+      if (!stuck) return;
+      var box = document.createElement("div");
+      box.style.cssText = "position:fixed;left:0;right:0;bottom:24px;z-index:2147483600;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 16px;text-align:center;font:13px Arial,sans-serif;color:#555";
+      box.innerHTML = '<span>' + (lang === "en" ? "Taking too long? Reset the sign-in and try again." : "Terlalu lama? Set semula log masuk dan cuba lagi.") + '</span><button type="button" style="font:700 14px Arial,sans-serif;padding:10px 18px;border-radius:8px;border:0;background:#1B7A3A;color:#fff;cursor:pointer">' + (lang === "en" ? "Reset and reload" : "Set semula dan muat semula") + '</button>';
+      box.querySelector("button").onclick = function () { wipe(true); location.replace(location.pathname); };
+      document.body.appendChild(box);
+    }, 15000);
+  })();
 
   /* ---- One loading screen for every site (Portal, Helpdesk, iPad Leasing get the same one the others use) ---- */
   (function () {
@@ -249,6 +283,7 @@
     function ready() {
       if (document.readyState !== "complete") return false;
       if (app === "portal") return !!document.querySelector("main, .grid, .cards, #app *");
+      if (app === "ipad") return !!document.querySelector(".auth") || (!!document.querySelector("#wrap") && !document.getElementById("meter"));
       return !!document.querySelector(".auth, #wrap, nav.nav, .shell");
     }
     var iv = setInterval(function () {
